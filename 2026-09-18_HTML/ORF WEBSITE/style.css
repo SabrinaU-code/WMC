@@ -1,0 +1,168 @@
+/* Allgemeine Einstellung */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: white;
+}
+
+header {
+    background-color: #78a0c6;
+    color: white;
+    height: 90px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 30px;
+}
+
+.logo {
+    font-size: 32px;
+    font-weight: bold;
+}
+
+.teletext {
+    font-size: 14px;
+    text-align: center;
+}
+
+.menu {
+    font-size: 32px;
+    cursor: pointer;
+}
+
+/*Nachrichten*/
+
+main {
+    max-width: 1400px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.news-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: 250px 250px;
+    gap: 10px;
+}
+
+.news-grid img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.news-grid h2{
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+
+    margin: 0;
+    padding: 20px;
+
+    color: white;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+
+    font-size: 22px;
+}
+
+.news-grid article {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Positionierung der Nachrichten*/
+
+.main-news {
+    grid-column: 1;
+    grid-row: 1 / 3;
+}
+
+.news-small:nth-of-type(2) {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.news-small:nth-of-type(3) {
+    grid-column: 3;
+    grid-row: 1;
+}
+
+.news-bottom:nth-of-type(4) {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+.news-bottom:nth-of-type(5) {
+    grid-column: 3;
+    grid-row: 2;
+}
+
+/*Weitere Nachrichte */
+
+.more-news {
+    margin-top: 35px;
+    padding: 25px;
+    background-color: #eeeeee;
+}
+
+.more-newsarticle {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background-color: white;
+    padding: 15px;
+}
+
+.more-news img {
+    width: 220px;
+    height: 140px;
+    object-fit: cover;
+}
+
+/*effekt*/
+
+.news-grid article img {
+    transition: transform 0.3s ease;
+}
+
+.news-grid article:hover img{
+    transform: scale(1.04);
+}
+
+/*Handyansicht*/
+
+/* HANDYANSICHT */
+
+@media (max-width: 768px) {
+
+    .news-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+    }
+
+    .news-grid .main-news,
+    .news-grid .news-small,
+    .news-grid .news-bottom {
+        grid-column: 1;
+        grid-row: auto;
+        height: 250px;
+    }
+
+    .more-news article {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .more-news img {
+        width: 100%;
+    }
+}
